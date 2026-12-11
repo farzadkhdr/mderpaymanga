@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سیستەمی یەکەم - تۆمارکردن</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 24px;
+    }
+    .box {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+    h2 { margin-top: 0; color: #38bdf8; }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    input { background: #0f172a; color: #fff; }
+    button {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #0369a1; }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+      border: 1px solid #334155;
+    }
+    .del-btn {
+      width: auto;
+      margin: 0;
+      padding: 6px 12px;
+      background: #dc2626;
+      font-size: 13px;
+    }
+    .status { margin-top: 10px; font-size: 14px; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>سیستەمی یەکەم: زیادکردنی زانیاری</h2>
+    <input type="text" id="codeInput" placeholder="کۆد یان ژمارە (بۆ نموونە: 101)" />
+    <input type="text" id="titleInput" placeholder="ناو یان بابەت" />
+    <input type="text" id="valueInput" placeholder="بڕ یان زانیاری زیادە" />
+    <button onclick="addRecord()">تۆمارکردن لە داتابەیس</button>
+    <div class="status" id="statusMsg"></div>
+
+    <h3 style="margin-top:24px;">تۆمارەکانی ئێستا:</h3>
+    <div id="recordsList"></div>
+  </div>
+
+  <script>
+    const DB_URL = "https://paymanga-48648-default-rtdb.firebaseio.com/records";
+
+    async function addRecord() {
+      const code = document.getElementById("codeInput").value.trim();
+      const title = document.getElementById("titleInput").value.trim();
+      const value = document.getElementById("valueInput").value.trim();
+      const statusEl = document.getElementById("statusMsg");
+
+      if (!code || !title) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "تکایە لانی کەم کۆد و ناو بنووسە.";
+        return;
+      }
+
+      const payload = {
+        code,
+        title,
+        value,
+        createdAt: Date.now()
+      };
+
+      const res = await fetch(`${DB_URL}.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        document.getElementById("codeInput").value = "";
+        document.getElementById("titleInput").value = "";
+        document.getElementById("valueInput").value = "";
+        statusEl.style.color = "#4ade80";
+        statusEl.textContent = "بە سەرکەوتوویی تۆمار کرا!";
+        loadRecords();
+      } else {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "هەڵەیەک لە ناردندا ڕوویدا. Rules-ی Firebase بپشکنە.";
+      }
+    }
+
+    async function deleteRecord(id) {
+      await fetch(`${DB_URL}/${id}.json`, { method: "DELETE" });
+      loadRecords();
+    }
+
+    async function loadRecords() {
+      const res = await fetch(`${DB_URL}.json`);
+      const data = await res.json();
+      const listEl = document.getElementById("recordsList");
+      listEl.innerHTML = "";
+
+      if (!data) {
+        listEl.innerHTML = "<p style='color:#94a3b8'>هیچ زانیارییەک تۆمار نەکراوە.</p>";
+        return;
+      }
+
+      Object.entries(data).reverse().forEach(([id, item]) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <div>
+            <strong>${item.title}</strong> <span style="color:#38bdf8">(#${item.code})</span><br>
+            <small style="color:#cbd5e1">${item.value || ""}</small>
+          </div>
+          <button class="del-btn" onclick="deleteRecord('${id}')">سڕینەوە</button>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    loadRecords();
+  </script>
+</body>
+</html>
