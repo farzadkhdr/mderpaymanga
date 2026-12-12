@@ -38,7 +38,7 @@
         .layout {
             display: flex;
             gap: 20px;
-            max-width: 1000px;
+            max-width: 1100px;
             margin: 0 auto;
             flex-wrap: wrap;
         }
@@ -72,7 +72,7 @@
         }
 
         .content {
-            flex: 1 1 500px;
+            flex: 1 1 600px;
             min-width: 0;
         }
         .section {
@@ -166,6 +166,47 @@
             text-align: center;
         }
 
+        /* لیستی بەکارهێنەران */
+        .search-box { margin-bottom: 15px; }
+        .user-list { display: flex; flex-direction: column; gap: 10px; }
+        .user-card {
+            background: var(--input-dark);
+            border: 1px solid #475569;
+            border-radius: 10px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .user-card .info { flex: 1 1 200px; min-width: 0; }
+        .user-card .name { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
+        .user-card .meta { font-size: 12px; color: var(--text-muted); }
+        .user-card .meta span { margin-left: 8px; }
+        .del-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: auto;
+        }
+        .del-btn:hover { background: #dc2626; }
+        .del-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 30px 10px;
+        }
+
         .img-preview {
             display: none;
             margin-top: 10px;
@@ -229,6 +270,10 @@
         <div class="icon-btn" onclick="showSection('requests', this)">
             <i class="fas fa-inbox"></i>
             <span>وەرگرتنی داواکارییەکان</span>
+        </div>
+        <div class="icon-btn" onclick="showSection('manageUsers', this)">
+            <i class="fas fa-users"></i>
+            <span>بەڕێوەبردنی بەکارهێنەران</span>
         </div>
     </div>
 
@@ -296,6 +341,18 @@
                 <p style="color: var(--text-muted);">هیچ داواکارییەک نییە...</p>
             </div>
         </div>
+
+        <!-- بەشی ٤: بەڕێوەبردنی بەکارهێنەران -->
+        <div id="manageUsers" class="section">
+            <h2><i class="fas fa-users"></i> لیستی بەکارهێنەران</h2>
+            <div class="search-box">
+                <input type="text" id="manageSearch" placeholder="گەڕان بە ناو یان یوزەرنەیم..."
+                       oninput="renderUserList(this.value)" autocomplete="off">
+            </div>
+            <div id="userListContainer" class="user-list">
+                <div class="empty-state">چاوەڕوان بە... لیستەکە بار دەکرێت</div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -321,9 +378,11 @@
         document.getElementById(id).classList.add('active');
         btn.classList.add('active');
 
-        // کاتێک بەشی نمرە دەکرێتەوە، لیستی یوزەرەکان نوێ بکەرەوە
         if (id === 'grades') {
             loadUsers();
+        }
+        if (id === 'manageUsers') {
+            renderUserList(document.getElementById('manageSearch').value);
         }
     }
 
@@ -365,7 +424,6 @@
             document.getElementById('fullName').classList.add('invalid');
             return;
         }
-
         if (!username) {
             showError('errUsername', 'یوزەرنەیم پێویستە');
             document.getElementById('username').classList.add('invalid');
@@ -376,7 +434,6 @@
             document.getElementById('username').classList.add('invalid');
             return;
         }
-
         if (!password || password.length < 4) {
             showError('errPassword', 'پاسۆرد دەبێت لانیکەم ٤ پیت بێت');
             document.getElementById('password').classList.add('invalid');
@@ -395,7 +452,6 @@
                 btn.innerText = 'تۆمارکردن و پێدانی هەژمار';
                 return;
             }
-
             return db.ref('users/' + username).set({
                 role: role,
                 fullName: fullName,
@@ -414,7 +470,6 @@
             showError('errPassword', '');
             btn.disabled = false;
             btn.innerText = 'تۆمارکردن و پێدانی هەژمار';
-            // دووبارە بارکردنی لیستی یوزەرەکان بۆ ئەوەی هەژمارە نوێیەکە دیاربێت
             loadUsers();
         }).catch((err) => {
             showToast("هەڵە: " + err.message, true);
@@ -423,62 +478,125 @@
         });
     }
 
-    // هێنانی لیستی یوزەرەکان لە Firebase (ڕاستەوخۆ، هەر جارێک پێویست بوو)
+    // بارکردنی لیستی یوزەرەکان
     function loadUsers() {
         return db.ref('users').once('value').then((snapshot) => {
             allUsers = [];
             snapshot.forEach((child) => {
                 const u = child.val();
-                if (u && u.username) {
-                    allUsers.push(u);
-                }
+                if (u && u.username) allUsers.push(u);
             });
             usersLoaded = true;
-            console.log('Users loaded:', allUsers.length);
+            renderUserList(document.getElementById('manageSearch').value);
         }).catch((err) => {
             console.error('Load users error:', err);
             showToast('هەڵە لە هێنانی لیستی یوزەرەکان', true);
         });
     }
 
-    // هەروەها لیستەکە بە شێوەی realtime نوێ بکەرەوە
+    // لیستی بەکارهێنەران بە شێوەی realtime
     db.ref('users').on('value', (snapshot) => {
         allUsers = [];
         snapshot.forEach((child) => {
             const u = child.val();
-            if (u && u.username) {
-                allUsers.push(u);
-            }
+            if (u && u.username) allUsers.push(u);
         });
         usersLoaded = true;
-        console.log('Realtime users updated:', allUsers.length);
+        renderUserList(document.getElementById('manageSearch').value);
     });
 
-    // لە کاتی فوکەسکردنی خانەی گەڕان
+    // پیشاندانی لیستی بەکارهێنەران
+    function renderUserList(query) {
+        const container = document.getElementById('userListContainer');
+        const q = (query || '').trim().toLowerCase();
+
+        if (!usersLoaded) {
+            container.innerHTML = '<div class="empty-state">چاوەڕوان بە... لیستەکە بار دەکرێت</div>';
+            return;
+        }
+
+        const filtered = allUsers.filter(u =>
+            !q || (u.username && u.username.toLowerCase().includes(q)) ||
+            (u.fullName && u.fullName.toLowerCase().includes(q))
+        ).sort((a, b) => (a.fullName || '').localeCompare(b.fullName || '', 'ku'));
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="empty-state">هیچ بەکارهێنەرێک نەدۆزرایەوە</div>';
+            return;
+        }
+
+        container.innerHTML = filtered.map(u => {
+            const roleText = u.role === 'teacher' ? 'مامۆستا' : 'قوتابی';
+            const roleCls = u.role === 'teacher' ? 'teacher' : 'student';
+            const created = u.createdAt ? new Date(u.createdAt).toLocaleDateString('ku-IQ') : '-';
+            const safeName = (u.fullName || '').replace(/"/g, '&quot;');
+            return `
+                <div class="user-card">
+                    <div class="info">
+                        <div class="name">${safeName}</div>
+                        <div class="meta">
+                            <span>@${u.username}</span>
+                            <span class="role-tag ${roleCls}">${roleText}</span>
+                            <span>دروستکراوە: ${created}</span>
+                        </div>
+                    </div>
+                    <button class="del-btn" onclick="deleteUser('${u.username}')">
+                        <i class="fas fa-trash"></i> سڕینەوە
+                    </button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // سڕینەوەی بەکارهێنەر
+    function deleteUser(username) {
+        const user = allUsers.find(u => u.username === username);
+        if (!user) return;
+
+        const roleText = user.role === 'teacher' ? 'مامۆستا' : 'قوتابی';
+        const confirmMsg = `ئایا دڵنیایی لە سڕینەوەی ئەم بەکارهێنەرە؟\n\nناو: ${user.fullName}\nیوزەرنەیم: @${user.username}\nجۆر: ${roleText}\n\nهەموو نمرە و غیاباتەکانی ئەم بەکارهێنەرەش پاک دەکرێنەوە.`;
+        if (!confirm(confirmMsg)) return;
+
+        const btns = document.querySelectorAll('.del-btn');
+        btns.forEach(b => b.disabled = true);
+
+        // سڕینەوەی هەژمار + داتای پەیوەندیدار
+        const updates = {};
+        updates['users/' + username] = null;
+        updates['grades/' + username] = null;
+        updates['absences/' + username] = null;
+
+        db.ref().update(updates).then(() => {
+            showToast('بەکارهێنەر بە سەرکەوتوویی سڕایەوە');
+            if (selectedUsername === username) {
+                selectedUsername = '';
+                document.getElementById('userSearch').value = '';
+            }
+        }).catch((err) => {
+            showToast('هەڵە لە سڕینەوە: ' + err.message, true);
+            btns.forEach(b => b.disabled = false);
+        });
+    }
+
+    // گەڕان بۆ ناردنی نمرە
     function onSearchFocus() {
-        // ئەگەر لیستەکە بەتاڵە، دووبارە بار بکەرەوە
         if (!usersLoaded || allUsers.length === 0) {
-            loadUsers().then(() => {
-                searchUsers(document.getElementById('userSearch').value);
-            });
+            loadUsers().then(() => searchUsers(document.getElementById('userSearch').value));
         } else {
             searchUsers(document.getElementById('userSearch').value);
         }
     }
 
-    // گەڕان و پێشنیاری یوزەر
     function searchUsers(query) {
         const box = document.getElementById('suggestions');
         const q = (query || '').trim().toLowerCase();
 
-        // ئەگەر هێشتا لیستەکە بارنەکراوە، بارکردنەوە
         if (!usersLoaded) {
             box.innerHTML = '<div class="empty">چاوەڕوان بە... لیستەکە بار دەکرێت</div>';
             box.classList.add('show');
             loadUsers().then(() => searchUsers(query));
             return;
         }
-
         if (!q) {
             box.innerHTML = '<div class="empty">دەستپێبکە بە نووسینی یوزەرنەیم...</div>';
             box.classList.add('show');
@@ -558,7 +676,6 @@
             return;
         }
 
-        // پشکنینی وردی: ئایا یوزەرنەیمەکە هێشتا لە Firebase هەیە؟
         const sendBtn = document.getElementById('sendGradeBtn');
         sendBtn.disabled = true;
         sendBtn.innerText = 'چاوەڕوان بە...';
@@ -654,7 +771,6 @@
         });
     });
 
-    // بارکردنی سەرەتایی لیستی یوزەرەکان
     loadUsers();
 </script>
 </body>
