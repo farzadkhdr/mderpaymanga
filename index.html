@@ -373,7 +373,7 @@
         });
     });
 
-    // ١. تۆمارکردنی یوزەر (بەبێ دووبارەبوونەوە)
+    // ١. تۆمارکردنی یوزەر (لەگەڵ چارەسەری گیربوون و تایمئاوت)
     function createUser() {
         const role = document.getElementById('userRole').value;
         const fullName = document.getElementById('fullName').value.trim();
@@ -405,20 +405,50 @@
         btn.disabled = true;
         btn.innerText = 'چاوەڕوان بە...';
 
+        if (!navigator.onLine) {
+            showToast('هێڵی ئینتەرنێت نەدۆزرایەوە! تکایە پەیوەندی بکە.', true);
+            btn.disabled = false;
+            btn.innerText = 'تۆمارکردن و پێدانی هەژمار';
+            return;
+        }
+
+        let isResolved = false;
+        const timeoutId = setTimeout(() => {
+            if (!isResolved) {
+                isResolved = true;
+                showToast('کاتی وەڵامدانەوە تەواو بوو. تکایە دووبارە هەوڵ بدە.', true);
+                btn.disabled = false;
+                btn.innerText = 'تۆمارکردن و پێدانی هەژمار';
+            }
+        }, 10000);
+
         db.ref('users/' + username).once('value').then((snap) => {
+            if (isResolved) return;
+            
             if (snap.exists()) {
+                isResolved = true;
+                clearTimeout(timeoutId);
                 showError('errUsername', 'ئەم یوزەرنەیمە پێشتر تۆمارکراوە!');
                 document.getElementById('username').classList.add('invalid');
                 btn.disabled = false;
                 btn.innerText = 'تۆمارکردن و پێدانی هەژمار';
                 return;
             }
+            
             return db.ref('users/' + username).set({
-                role, fullName, username, password,
+                role: role,
+                fullName: fullName,
+                username: username,
+                password: password,
                 createdAt: new Date().toISOString()
             });
         }).then((res) => {
+            if (isResolved) return;
+            isResolved = true;
+            clearTimeout(timeoutId);
+            
             if (res === undefined) return;
+
             showToast("هەژمارەکە بە سەرکەوتوویی دروستکرا!");
             document.getElementById('fullName').value = '';
             document.getElementById('username').value = '';
@@ -428,15 +458,17 @@
             showError('errPassword', '');
             btn.disabled = false;
             btn.innerText = 'تۆمارکردن و پێدانی هەژمار';
-            // on('value') بە شێوەی realtime لیستەکە نوێ دەکاتەوە، پێویست بە loadUsers نییە
         }).catch((err) => {
-            showToast("هەڵە: " + err.message, true);
+            if (isResolved) return;
+            isResolved = true;
+            clearTimeout(timeoutId);
+            
+            showToast("هەڵەیەک ڕوویدا: " + err.message, true);
             btn.disabled = false;
             btn.innerText = 'تۆمارکردن و پێدانی هەژمار';
         });
     }
 
-    // بارکردنی یەکجارەکی لیست (تەنها کاتێک پێویستە)
     function loadUsers() {
         if (usersLoaded && allUsers.length > 0) {
             return Promise.resolve();
@@ -456,7 +488,7 @@
         });
     }
 
-    // realtime listener — تەنها یەک جار دەبەسترێت
+    // realtime listener
     db.ref('users').on('value', (snapshot) => {
         const map = new Map();
         snapshot.forEach((child) => {
