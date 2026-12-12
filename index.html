@@ -16,6 +16,7 @@
             --text-muted: #94a3b8;
             --success: #10b981;
             --warning: #f59e0b;
+            --danger: #ef4444;
         }
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body {
@@ -33,41 +34,49 @@
             border: 1px solid #334155;
         }
         header h1 { margin: 0; color: var(--accent); font-size: 24px; }
-        
-        /* Icons Navigation */
-        .nav-icons {
+
+        .layout {
             display: flex;
-            justify-content: center;
             gap: 20px;
-            margin-bottom: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
             flex-wrap: wrap;
+        }
+
+        .nav-icons {
+            flex: 0 0 260px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
         .icon-btn {
             background: var(--card-dark);
             border: 2px solid #334155;
             color: var(--text-main);
-            padding: 20px 30px;
-            border-radius: 15px;
+            padding: 15px 18px;
+            border-radius: 12px;
             cursor: pointer;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             transition: 0.3s;
-            min-width: 180px;
+            text-align: right;
+            width: 100%;
         }
-        .icon-btn i { font-size: 32px; color: var(--accent); }
+        .icon-btn i { font-size: 20px; color: var(--accent); width: 24px; }
+        .icon-btn span { font-size: 15px; font-weight: 500; }
         .icon-btn:hover, .icon-btn.active {
             border-color: var(--accent);
             background: #1e3a8a33;
-            transform: translateY(-3px);
+            transform: translateX(-4px);
         }
 
-        /* Sections */
+        .content {
+            flex: 1 1 500px;
+            min-width: 0;
+        }
         .section {
             display: none;
-            max-width: 700px;
-            margin: 0 auto;
             background: var(--card-dark);
             padding: 25px;
             border-radius: 15px;
@@ -77,7 +86,7 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         h2 { margin-top: 0; border-bottom: 1px solid #334155; padding-bottom: 10px; color: var(--accent); }
-        .form-group { margin-bottom: 15px; }
+        .form-group { margin-bottom: 15px; position: relative; }
         label { display: block; margin-bottom: 6px; color: var(--text-muted); }
         input, select, textarea {
             width: 100%;
@@ -88,6 +97,8 @@
             color: white;
             font-size: 15px;
         }
+        input.invalid { border-color: var(--danger) !important; }
+        input[type="file"] { padding: 8px; }
         button.submit-btn {
             width: 100%;
             padding: 13px;
@@ -101,8 +112,68 @@
             transition: 0.2s;
         }
         button.submit-btn:hover { background: var(--accent-hover); }
+        button.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        /* Requests List */
+        .error-msg {
+            color: var(--danger);
+            font-size: 13px;
+            margin-top: 4px;
+            display: none;
+        }
+        .error-msg.show { display: block; }
+        .hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            background: var(--input-dark);
+            border: 1px solid #475569;
+            border-radius: 8px;
+            margin-top: 4px;
+            max-height: 220px;
+            overflow-y: auto;
+            z-index: 50;
+            display: none;
+        }
+        .suggestions.show { display: block; }
+        .suggestion-item {
+            padding: 10px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #475569;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .suggestion-item:last-child { border-bottom: none; }
+        .suggestion-item:hover, .suggestion-item.highlight { background: #1e3a8a80; }
+        .suggestion-item .name { font-weight: 600; font-size: 14px; }
+        .suggestion-item .uname { color: var(--text-muted); font-size: 12px; }
+        .suggestion-item .role-tag {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        .role-tag.student { background: var(--success); color: #000; }
+        .role-tag.teacher { background: var(--warning); color: #000; }
+        .suggestions .empty {
+            padding: 12px;
+            color: var(--text-muted);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .img-preview {
+            display: none;
+            margin-top: 10px;
+            max-width: 200px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+        }
+
         .req-card {
             background: var(--input-dark);
             padding: 15px;
@@ -129,6 +200,13 @@
             background: var(--success); color: white;
             padding: 12px 25px; border-radius: 8px;
             display: none; font-weight: bold;
+            z-index: 999;
+        }
+        .toast.error { background: var(--danger); }
+
+        @media (max-width: 700px) {
+            .nav-icons { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; }
+            .icon-btn { flex: 1 1 45%; }
         }
     </style>
 </head>
@@ -138,77 +216,91 @@
     <h1><i class="fas fa-user-shield"></i> پانێڵی بەڕێوەبەری گشتی (Admin)</h1>
 </header>
 
-<div class="nav-icons">
-    <div class="icon-btn active" onclick="showSection('credentials', this)">
-        <i class="fas fa-key"></i>
-        <span>پێدانی یوزەر و پاسۆرد</span>
+<div class="layout">
+    <div class="nav-icons">
+        <div class="icon-btn active" onclick="showSection('credentials', this)">
+            <i class="fas fa-key"></i>
+            <span>پێدانی یوزەر و پاسۆرد</span>
+        </div>
+        <div class="icon-btn" onclick="showSection('grades', this)">
+            <i class="fas fa-graduation-cap"></i>
+            <span>ناردنی نمرە بۆ قوتابی</span>
+        </div>
+        <div class="icon-btn" onclick="showSection('requests', this)">
+            <i class="fas fa-inbox"></i>
+            <span>وەرگرتنی داواکارییەکان</span>
+        </div>
     </div>
-    <div class="icon-btn" onclick="showSection('grades', this)">
-        <i class="fas fa-graduation-cap"></i>
-        <span>ناردنی نمرە بۆ قوتابی</span>
-    </div>
-    <div class="icon-btn" onclick="showSection('requests', this)">
-        <i class="fas fa-inbox"></i>
-        <span>وەرگرتنی داواکارییەکان</span>
-    </div>
-</div>
 
-<!-- بەشی ١: پێدانی یوزەر و پاسۆرد -->
-<div id="credentials" class="section active">
-    <h2><i class="fas fa-user-plus"></i> دروستکردنی هەژمار بۆ مامۆستا یان قوتابی</h2>
-    <div class="form-group">
-        <label>جۆری بەکارهێنەر هەڵبژێرە:</label>
-        <select id="userRole">
-            <option value="student">قوتابی (Student)</option>
-            <option value="teacher">مامۆستا (Teacher)</option>
-        </select>
-    </div>
-    <div class="form-group">
-        <label>ناوی سیانی:</label>
-        <input type="text" id="fullName" placeholder="نموونە: ئەحمەد محەمەد عەلی">
-    </div>
-    <div class="form-group">
-        <label>یوزەرنەیم (Username):</label>
-        <input type="text" id="username" placeholder="یوزەرنەیم بنووسە">
-    </div>
-    <div class="form-group">
-        <label>پاسۆرد (Password):</label>
-        <input type="text" id="password" placeholder="پاسۆرد بنووسە">
-    </div>
-    <button class="submit-btn" onclick="createUser()">تۆمارکردن و پێدانی هەژمار</button>
-</div>
+    <div class="content">
+        <!-- بەشی ١: پێدانی یوزەر و پاسۆرد -->
+        <div id="credentials" class="section active">
+            <h2><i class="fas fa-user-plus"></i> دروستکردنی هەژمار بۆ مامۆستا یان قوتابی</h2>
+            <div class="form-group">
+                <label>جۆری بەکارهێنەر هەڵبژێرە:</label>
+                <select id="userRole">
+                    <option value="student">قوتابی (Student)</option>
+                    <option value="teacher">مامۆستا (Teacher)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>ناوی سیانی:</label>
+                <input type="text" id="fullName" placeholder="نموونە: ئەحمەد محەمەد عەلی">
+                <div class="error-msg" id="errFullName">ناوی سیانی پێویستە (لانیکەم ٣ پیت)</div>
+            </div>
+            <div class="form-group">
+                <label>یوزەرنەیم (Username):</label>
+                <input type="text" id="username" placeholder="نموونە: ahmed_92" autocomplete="off">
+                <div class="hint">تەنها پیت، ژمارە، `_` و `.` بەکاربهێنە</div>
+                <div class="error-msg" id="errUsername"></div>
+            </div>
+            <div class="form-group">
+                <label>پاسۆرد (Password):</label>
+                <input type="text" id="password" placeholder="لانیکەم ٤ پیت">
+                <div class="error-msg" id="errPassword">پاسۆرد دەبێت لانیکەم ٤ پیت بێت</div>
+            </div>
+            <button class="submit-btn" id="createUserBtn" onclick="createUser()">تۆمارکردن و پێدانی هەژمار</button>
+        </div>
 
-<!-- بەشی ٢: ناردنی نمرە -->
-<div id="grades" class="section">
-    <h2><i class="fas fa-file-signature"></i> ناردنی نمرە بۆ قوتابی</h2>
-    <div class="form-group">
-        <label>قوتابی هەڵبژێرە:</label>
-        <select id="studentSelect">
-            <option value="">چاوەڕێ بکە...</option>
-        </select>
-    </div>
-    <div class="form-group">
-        <label>ناوی وانە:</label>
-        <input type="text" id="subjectName" placeholder="نموونە: بیرکاری، فیزیا، ئینگلیزی...">
-    </div>
-    <div class="form-group">
-        <label>نمرە:</label>
-        <input type="number" id="gradeValue" placeholder="نموونە: 95">
-    </div>
-    <button class="submit-btn" onclick="sendGrade()">ناردنی نمرە</button>
-</div>
+        <!-- بەشی ٢: ناردنی نمرە -->
+        <div id="grades" class="section">
+            <h2><i class="fas fa-file-signature"></i> ناردنی نمرە بۆ قوتابی</h2>
 
-<!-- بەشی ٣: وەرگرتنی داواکارییەکان -->
-<div id="requests" class="section">
-    <h2><i class="fas fa-envelope-open-text"></i> داواکارییە نێردراوەکان</h2>
-    <div id="requestsList">
-        <p style="color: var(--text-muted);">هیچ داواکارییەک نییە...</p>
+            <div class="form-group">
+                <label>گەڕان بەدوای یوزەرنەیم (قوتابی یان مامۆستا):</label>
+                <input type="text" id="userSearch" placeholder="یوزەرنەیم بنووسە..." autocomplete="off"
+                       oninput="searchUsers(this.value)" onfocus="searchUsers(this.value)">
+                <div id="suggestions" class="suggestions"></div>
+            </div>
+
+            <div class="form-group">
+                <label>ناوی وانە:</label>
+                <input type="text" id="subjectName" placeholder="نموونە: بیرکاری، فیزیا، ئینگلیزی...">
+            </div>
+            <div class="form-group">
+                <label>نمرە:</label>
+                <input type="number" id="gradeValue" placeholder="نموونە: 95">
+            </div>
+            <div class="form-group">
+                <label>وێنەی کارت (ئەپلۆدکردنی وێنە):</label>
+                <input type="file" id="gradeImage" accept="image/*" onchange="previewImage(event)">
+                <img id="imgPreview" class="img-preview" alt="پێشبینینی وێنە">
+            </div>
+            <button class="submit-btn" id="sendGradeBtn" onclick="sendGrade()">ناردنی نمرە</button>
+        </div>
+
+        <!-- بەشی ٣: وەرگرتنی داواکارییەکان -->
+        <div id="requests" class="section">
+            <h2><i class="fas fa-envelope-open-text"></i> داواکارییە نێردراوەکان</h2>
+            <div id="requestsList">
+                <p style="color: var(--text-muted);">هیچ داواکارییەک نییە...</p>
+            </div>
+        </div>
     </div>
 </div>
 
 <div id="toast" class="toast">کردارەکە بە سەرکەوتوویی ئەنجامدرا!</div>
 
-<!-- Firebase SDKs -->
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 
@@ -219,6 +311,9 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
+    let allUsers = [];
+    let selectedUsername = '';
+
     function showSection(id, btn) {
         document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('.icon-btn').forEach(b => b.classList.remove('active'));
@@ -226,76 +321,243 @@
         btn.classList.add('active');
     }
 
-    function showToast(msg) {
+    function showToast(msg, isError = false) {
         const toast = document.getElementById('toast');
         toast.innerText = msg;
         toast.style.display = 'block';
+        toast.classList.toggle('error', isError);
         setTimeout(() => toast.style.display = 'none', 3000);
     }
 
-    // ١. تۆمارکردنی یوزەر و پاسۆرد
+    function showError(id, msg) {
+        const el = document.getElementById(id);
+        if (msg) {
+            el.innerText = msg;
+            el.classList.add('show');
+        } else {
+            el.classList.remove('show');
+        }
+    }
+
+    // پاککردنەوەی هەڵەکان لە کاتی نووسین
+    ['fullName', 'username', 'password'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => {
+            showError('err' + id.charAt(0).toUpperCase() + id.slice(1), '');
+            document.getElementById(id).classList.remove('invalid');
+        });
+    });
+
+    // ١. تۆمارکردنی یوزەر (بە پشکنینی دووبارەبوونەوە و فۆرمات)
     function createUser() {
         const role = document.getElementById('userRole').value;
         const fullName = document.getElementById('fullName').value.trim();
         const username = document.getElementById('username').value.trim();
         const password = document.getElementById('password').value.trim();
 
-        if (!fullName || !username || !password) {
-            alert("تکایە هەموو خانەکان پڕبکەرەوە!");
+        // پشکنینی ناوی سیانی
+        if (!fullName || fullName.length < 3) {
+            showError('errFullName', 'ناوی سیانی پێویستە (لانیکەم ٣ پیت)');
+            document.getElementById('fullName').classList.add('invalid');
             return;
         }
 
-        db.ref('users/' + username).set({
-            role: role,
-            fullName: fullName,
-            username: username,
-            password: password
-        }).then(() => {
+        // پشکنینی فۆرماتی یوزەرنەیم
+        if (!username) {
+            showError('errUsername', 'یوزەرنەیم پێویستە');
+            document.getElementById('username').classList.add('invalid');
+            return;
+        }
+        if (!/^[A-Za-z0-9_.]+$/.test(username)) {
+            showError('errUsername', 'تەنها پیت، ژمارە، `_` و `.` بەکاربهێنە');
+            document.getElementById('username').classList.add('invalid');
+            return;
+        }
+
+        // پشکنینی پاسۆرد
+        if (!password || password.length < 4) {
+            showError('errPassword', 'پاسۆرد دەبێت لانیکەم ٤ پیت بێت');
+            document.getElementById('password').classList.add('invalid');
+            return;
+        }
+
+        const btn = document.getElementById('createUserBtn');
+        btn.disabled = true;
+        btn.innerText = 'چاوەڕوان بە...';
+
+        // پشکنینی دووبارەبوونەوەی یوزەرنەیم لە Firebase
+        db.ref('users/' + username).once('value').then((snap) => {
+            if (snap.exists()) {
+                showError('errUsername', 'ئەم یوزەرنەیمە پێشتر تۆمارکراوە! یوزەرنەیمێکی تر هەڵبژێرە.');
+                document.getElementById('username').classList.add('invalid');
+                btn.disabled = false;
+                btn.innerText = 'تۆمارکردن و پێدانی هەژمار';
+                return;
+            }
+
+            return db.ref('users/' + username).set({
+                role: role,
+                fullName: fullName,
+                username: username,
+                password: password,
+                createdAt: new Date().toISOString()
+            });
+        }).then((res) => {
+            if (res === undefined) return; // پشکنین سەرکەوتوو نەبوو (دووبارە بوو)
             showToast("هەژمارەکە بە سەرکەوتوویی دروستکرا!");
             document.getElementById('fullName').value = '';
             document.getElementById('username').value = '';
             document.getElementById('password').value = '';
+            showError('errUsername', '');
+            showError('errFullName', '');
+            showError('errPassword', '');
+            btn.disabled = false;
+            btn.innerText = 'تۆمارکردن و پێدانی هەژمار';
+        }).catch((err) => {
+            showToast("هەڵە: " + err.message, true);
+            btn.disabled = false;
+            btn.innerText = 'تۆمارکردن و پێدانی هەژمار';
         });
     }
 
-    // هێنانی لیستی قوتابیان بۆ بەشی نمرە
+    // هێنانی هەموو بەکارهێنەران بۆ گەڕان
     db.ref('users').on('value', (snapshot) => {
-        const select = document.getElementById('studentSelect');
-        select.innerHTML = '<option value="">-- قوتابییەک هەڵبژێرە --</option>';
+        allUsers = [];
         snapshot.forEach((child) => {
-            const user = child.val();
-            if (user.role === 'student') {
-                const opt = document.createElement('option');
-                opt.value = user.username;
-                opt.textContent = `${user.fullName} (${user.username})`;
-                select.appendChild(opt);
+            const u = child.val();
+            if (u && u.username) {
+                allUsers.push(u);
             }
         });
     });
 
-    // ٢. ناردنی نمرە بۆ قوتابی
-    function sendGrade() {
-        const studentUsername = document.getElementById('studentSelect').value;
-        const subject = document.getElementById('subjectName').value.trim();
-        const score = document.getElementById('gradeValue').value.trim();
+    // گەڕان و پێشنیاری یوزەر
+    function searchUsers(query) {
+        const box = document.getElementById('suggestions');
+        const q = (query || '').trim().toLowerCase();
 
-        if (!studentUsername || !subject || !score) {
-            alert("تکایە قوتابی، وانە و نمرە دیاری بکە!");
+        if (!q) {
+            box.innerHTML = '<div class="empty">دەستپێبکە بە نووسینی یوزەرنەیم...</div>';
+            box.classList.add('show');
             return;
         }
 
-        db.ref('grades/' + studentUsername).push({
-            subject: subject,
-            score: score,
-            date: new Date().toLocaleDateString('ku-IQ')
-        }).then(() => {
-            showToast("نمرەکە بۆ قوتابی نێردرا!");
-            document.getElementById('subjectName').value = '';
-            document.getElementById('gradeValue').value = '';
-        });
+        const matches = allUsers.filter(u =>
+            u.username.toLowerCase().includes(q) || u.fullName.toLowerCase().includes(q)
+        ).slice(0, 8);
+
+        if (matches.length === 0) {
+            box.innerHTML = '<div class="empty">هیچ بەکارهێنەرێک نەدۆزرایەوە</div>';
+            box.classList.add('show');
+            return;
+        }
+
+        box.innerHTML = matches.map(u => {
+            const roleText = u.role === 'teacher' ? 'مامۆستا' : 'قوتابی';
+            const roleCls = u.role === 'teacher' ? 'teacher' : 'student';
+            return `
+                <div class="suggestion-item" onclick="selectUser('${u.username}', '${u.fullName.replace(/'/g, "\\'")}', '${u.role}')">
+                    <div>
+                        <div class="name">${u.fullName}</div>
+                        <div class="uname">@${u.username}</div>
+                    </div>
+                    <span class="role-tag ${roleCls}">${roleText}</span>
+                </div>
+            `;
+        }).join('');
+        box.classList.add('show');
     }
 
-    // ٣. خوێندنەوەی داواکارییەکان
+    function selectUser(username, fullName, role) {
+        selectedUsername = username;
+        const input = document.getElementById('userSearch');
+        input.value = `${fullName} (@${username})`;
+        document.getElementById('suggestions').classList.remove('show');
+        const roleText = role === 'teacher' ? 'مامۆستا' : 'قوتابی';
+        showToast(`هەڵبژێردرا: ${fullName} (${roleText})`);
+    }
+
+    document.addEventListener('click', (e) => {
+        const box = document.getElementById('suggestions');
+        const input = document.getElementById('userSearch');
+        if (box && input && !box.contains(e.target) && e.target !== input) {
+            box.classList.remove('show');
+        }
+    });
+
+    function previewImage(event) {
+        const file = event.target.files[0];
+        const preview = document.getElementById('imgPreview');
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            preview.style.display = 'none';
+            preview.src = '';
+        }
+    }
+
+    function sendGrade() {
+        const subject = document.getElementById('subjectName').value.trim();
+        const score = document.getElementById('gradeValue').value.trim();
+        const imageInput = document.getElementById('gradeImage');
+        const file = imageInput.files[0];
+
+        if (!selectedUsername) {
+            alert("تکایە سەرەتا بەکارهێنەرێک لە لیستی پێشنیار هەڵبژێرە!");
+            return;
+        }
+        if (!subject || !score) {
+            alert("تکایە ناوی وانە و نمرە دیاری بکە!");
+            return;
+        }
+
+        const sendBtn = document.getElementById('sendGradeBtn');
+        sendBtn.disabled = true;
+
+        const finish = (imageData) => {
+            const payload = {
+                subject: subject,
+                score: score,
+                date: new Date().toLocaleDateString('ku-IQ')
+            };
+            if (imageData) payload.image = imageData;
+
+            db.ref('grades/' + selectedUsername).push(payload).then(() => {
+                showToast("نمرەکە بۆ بەکارهێنەر نێردرا!");
+                document.getElementById('subjectName').value = '';
+                document.getElementById('gradeValue').value = '';
+                imageInput.value = '';
+                document.getElementById('imgPreview').style.display = 'none';
+                document.getElementById('imgPreview').src = '';
+                sendBtn.disabled = false;
+            }).catch((err) => {
+                alert("هەڵە: " + err.message);
+                sendBtn.disabled = false;
+            });
+        };
+
+        if (file) {
+            if (file.size > 5 * 1024 * 1024) {
+                alert("وێنەکە زۆر گەورەیە! تکایە وێنەیەکی کەمتر لە ٥ مێگابایت هەڵبژێرە.");
+                sendBtn.disabled = false;
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => finish(e.target.result);
+            reader.onerror = () => {
+                alert("هەڵە لە خوێندنەوەی وێنە!");
+                sendBtn.disabled = false;
+            };
+            reader.readAsDataURL(file);
+        } else {
+            finish(null);
+        }
+    }
+
     db.ref('requests').on('value', (snapshot) => {
         const list = document.getElementById('requestsList');
         list.innerHTML = '';
@@ -307,7 +569,6 @@
             const req = child.val();
             const badgeClass = req.role === 'teacher' ? 'badge-teacher' : 'badge-student';
             const roleText = req.role === 'teacher' ? 'مامۆستا' : 'قوتابی';
-            
             list.innerHTML += `
                 <div class="req-card">
                     <div class="req-header">
