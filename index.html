@@ -26,7 +26,6 @@
             padding: 20px;
         }
 
-        /* هێدەر لەگەڵ لۆگۆ */
         header {
             display: flex;
             align-items: center;
@@ -164,133 +163,122 @@
         button.submit-btn:hover { background: var(--accent-hover); }
         button.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        .error-msg {
-            color: var(--danger);
-            font-size: 13px;
-            margin-top: 4px;
-            display: none;
-        }
+        .error-msg { color: var(--danger); font-size: 13px; margin-top: 4px; display: none; }
         .error-msg.show { display: block; }
         .hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
 
         .suggestions {
-            position: absolute;
-            top: 100%;
-            right: 0;
-            left: 0;
-            background: var(--input-dark);
-            border: 1px solid #475569;
-            border-radius: 8px;
-            margin-top: 4px;
-            max-height: 220px;
-            overflow-y: auto;
-            z-index: 50;
-            display: none;
+            position: absolute; top: 100%; right: 0; left: 0;
+            background: var(--input-dark); border: 1px solid #475569;
+            border-radius: 8px; margin-top: 4px; max-height: 220px;
+            overflow-y: auto; z-index: 50; display: none;
         }
         .suggestions.show { display: block; }
         .suggestion-item {
-            padding: 10px 12px;
-            cursor: pointer;
+            padding: 10px 12px; cursor: pointer;
             border-bottom: 1px solid #475569;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
+            display: flex; justify-content: space-between;
+            align-items: center; gap: 8px;
         }
         .suggestion-item:last-child { border-bottom: none; }
         .suggestion-item:hover, .suggestion-item.highlight { background: #1e3a8a80; }
         .suggestion-item .name { font-weight: 600; font-size: 14px; }
         .suggestion-item .uname { color: var(--text-muted); font-size: 12px; }
         .suggestion-item .role-tag {
-            font-size: 11px;
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-weight: bold;
+            font-size: 11px; padding: 2px 8px;
+            border-radius: 10px; font-weight: bold;
         }
         .role-tag.student { background: var(--success); color: #000; }
         .role-tag.teacher { background: var(--warning); color: #000; }
         .suggestions .empty {
-            padding: 12px;
-            color: var(--text-muted);
-            font-size: 13px;
-            text-align: center;
+            padding: 12px; color: var(--text-muted);
+            font-size: 13px; text-align: center;
         }
 
         .search-box { margin-bottom: 15px; }
         .user-list { display: flex; flex-direction: column; gap: 10px; }
         .user-card {
-            background: var(--input-dark);
-            border: 1px solid #475569;
-            border-radius: 10px;
-            padding: 14px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
+            background: var(--input-dark); border: 1px solid #475569;
+            border-radius: 10px; padding: 14px 16px;
+            display: flex; justify-content: space-between;
+            align-items: center; gap: 12px; flex-wrap: wrap;
         }
         .user-card .info { flex: 1 1 200px; min-width: 0; }
         .user-card .name { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
         .user-card .meta { font-size: 12px; color: var(--text-muted); }
         .user-card .meta span { margin-left: 8px; }
         .del-btn {
-            background: var(--danger);
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            width: auto;
+            background: var(--danger); color: white; border: none;
+            padding: 8px 14px; border-radius: 8px; cursor: pointer;
+            font-size: 13px; font-weight: bold;
+            display: inline-flex; align-items: center;
+            gap: 6px; width: auto;
         }
         .del-btn:hover { background: #dc2626; }
         .del-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
         .empty-state {
-            text-align: center;
-            color: var(--text-muted);
+            text-align: center; color: var(--text-muted);
             padding: 30px 10px;
         }
 
         .img-preview {
-            display: none;
-            margin-top: 10px;
-            max-width: 200px;
-            border-radius: 8px;
-            border: 1px solid #475569;
+            display: none; margin-top: 10px; max-width: 200px;
+            border-radius: 8px; border: 1px solid #475569;
         }
 
         .req-card {
-            background: var(--input-dark);
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 12px;
+            background: var(--input-dark); padding: 15px;
+            border-radius: 10px; margin-bottom: 12px;
             border-right: 4px solid var(--accent);
+            position: relative;
         }
         .req-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            font-size: 14px;
+            display: flex; justify-content: space-between;
+            align-items: flex-start; gap: 10px;
+            margin-bottom: 8px; font-size: 14px;
         }
+        .req-header .left-side { flex: 1; min-width: 0; }
+        .req-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
         .badge {
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
+            padding: 3px 10px; border-radius: 20px;
+            font-size: 12px; font-weight: bold;
         }
         .badge-teacher { background: var(--warning); color: #000; }
         .badge-student { background: var(--success); color: #000; }
+        .req-del-btn {
+            background: var(--danger); color: white; border: none;
+            width: 32px; height: 32px; border-radius: 8px;
+            cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 13px; transition: 0.2s;
+        }
+        .req-del-btn:hover { background: #dc2626; transform: scale(1.05); }
+        .req-del-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .requests-toolbar {
+            display: flex; justify-content: space-between;
+            align-items: center; gap: 10px;
+            margin-bottom: 15px; flex-wrap: wrap;
+        }
+        .requests-count {
+            color: var(--text-muted); font-size: 13px;
+        }
+        .clear-all-btn {
+            background: var(--danger); color: white; border: none;
+            padding: 8px 14px; border-radius: 8px; cursor: pointer;
+            font-size: 13px; font-weight: bold;
+            display: inline-flex; align-items: center;
+            gap: 6px; width: auto;
+        }
+        .clear-all-btn:hover { background: #dc2626; }
+        .clear-all-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
         .toast {
             position: fixed; bottom: 20px; left: 20px;
             background: var(--success); color: white;
             padding: 12px 25px; border-radius: 8px;
-            display: none; font-weight: bold;
-            z-index: 999;
+            display: none; font-weight: bold; z-index: 999;
         }
         .toast.error { background: var(--danger); }
 
@@ -305,7 +293,6 @@
 </head>
 <body>
 
-<!-- هێدەر لەگەڵ لۆگۆ و ناوی سیستەم -->
 <header>
     <div class="brand">
         <img src="https://raw.githubusercontent.com/farzadkhdr/mderpaymanga/main/IMG_3214.jpeg"
@@ -399,9 +386,15 @@
             <button class="submit-btn" id="sendGradeBtn" onclick="sendGrade()">ناردنی نمرە</button>
         </div>
 
-        <!-- بەشی ٣ -->
+        <!-- بەشی ٣: داواکارییەکان لەگەڵ سڕینەوە -->
         <div id="requests" class="section">
             <h2><i class="fas fa-envelope-open-text"></i> داواکارییە نێردراوەکان</h2>
+            <div class="requests-toolbar">
+                <span class="requests-count" id="requestsCount"></span>
+                <button class="clear-all-btn" id="clearAllBtn" onclick="clearAllRequests()" style="display:none;">
+                    <i class="fas fa-trash-alt"></i> سڕینەوەی هەموو
+                </button>
+            </div>
             <div id="requestsList">
                 <p style="color: var(--text-muted);">هیچ داواکارییەک نییە...</p>
             </div>
@@ -436,6 +429,7 @@
     let allUsers = [];
     let selectedUsername = '';
     let usersLoaded = false;
+    let currentRequests = {};
 
     function showSection(id, btn) {
         document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -469,6 +463,7 @@
         });
     });
 
+    // ١. تۆمارکردنی یوزەر
     function createUser() {
         const role = document.getElementById('userRole').value;
         const fullName = document.getElementById('fullName').value.trim();
@@ -787,29 +782,99 @@
         });
     }
 
+    // ٣. خوێندنەوەی داواکارییەکان لەگەڵ دوگمەی سڕینەوە
     db.ref('requests').on('value', (snapshot) => {
         const list = document.getElementById('requestsList');
+        const countEl = document.getElementById('requestsCount');
+        const clearAllBtn = document.getElementById('clearAllBtn');
         list.innerHTML = '';
+        currentRequests = {};
+
         if (!snapshot.exists()) {
-            list.innerHTML = '<p style="color: var(--text-muted);">هیچ داواکارییەک نییە...</p>';
+            list.innerHTML = '<div class="empty-state"><i class="fas fa-inbox" style="font-size:32px; margin-bottom:10px; display:block; color: var(--text-muted);"></i>هیچ داواکارییەک نییە...</div>';
+            countEl.innerText = '';
+            clearAllBtn.style.display = 'none';
             return;
         }
+
+        const entries = [];
         snapshot.forEach((child) => {
-            const req = child.val();
+            entries.push({ key: child.key, data: child.val() });
+            currentRequests[child.key] = child.val();
+        });
+
+        countEl.innerText = `کۆی داواکارییەکان: ${entries.length}`;
+        clearAllBtn.style.display = 'inline-flex';
+
+        // ڕیزکردن بەپێی کات (نوێترین سەرەتا) ئەگەر timestamp هەبێت
+        entries.reverse();
+
+        entries.forEach(({ key, data: req }) => {
             const badgeClass = req.role === 'teacher' ? 'badge-teacher' : 'badge-student';
             const roleText = req.role === 'teacher' ? 'مامۆستا' : 'قوتابی';
+            const safeName = (req.senderName || '').replace(/</g, '&lt;');
+            const safeUsername = (req.senderUsername || '').replace(/</g, '&lt;');
+            const safeMsg = (req.message || '').replace(/</g, '&lt;');
+
             list.innerHTML += `
-                <div class="req-card">
+                <div class="req-card" data-key="${key}">
                     <div class="req-header">
-                        <strong>${req.senderName} (${req.senderUsername})</strong>
-                        <span class="badge ${badgeClass}">${roleText}</span>
+                        <div class="left-side">
+                            <strong>${safeName} (@${safeUsername})</strong>
+                            <span class="badge ${badgeClass}" style="margin-right:6px;">${roleText}</span>
+                        </div>
+                        <div class="req-actions">
+                            <button class="req-del-btn" onclick="deleteRequest('${key}')" title="سڕینەوەی داواکاری">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
                     </div>
-                    <p style="margin: 5px 0; line-height: 1.6;">${req.message}</p>
+                    <p style="margin: 5px 0; line-height: 1.6;">${safeMsg}</p>
                     <small style="color: var(--text-muted);">${req.timestamp || ''}</small>
                 </div>
             `;
         });
     });
+
+    // سڕینەوەی یەک داواکاری
+    function deleteRequest(key) {
+        const req = currentRequests[key];
+        if (!req) return;
+
+        if (!confirm(`ئایا دڵنیایی لە سڕینەوەی داواکارییەکەی:\n\n${req.senderName} (@${req.senderUsername})\n\n"${(req.message || '').substring(0, 80)}..."`)) return;
+
+        const btns = document.querySelectorAll('.req-del-btn');
+        btns.forEach(b => b.disabled = true);
+
+        db.ref('requests/' + key).remove().then(() => {
+            showToast('داواکارییەکە سڕایەوە');
+        }).catch((err) => {
+            showToast('هەڵە لە سڕینەوە: ' + err.message, true);
+            btns.forEach(b => b.disabled = false);
+        });
+    }
+
+    // سڕینەوەی هەموو داواکارییەکان
+    function clearAllRequests() {
+        const count = Object.keys(currentRequests).length;
+        if (count === 0) return;
+
+        if (!confirm(`ئایا دڵنیایی لە سڕینەوەی هەموو ${count} داواکارییەکە؟\n\nئەم کردارە ناگەڕێتەوە.`)) return;
+
+        const btn = document.getElementById('clearAllBtn');
+        btn.disabled = true;
+        btn.innerText = 'چاوەڕوان بە...';
+
+        db.ref('requests').remove().then(() => {
+            showToast('هەموو داواکارییەکان سڕانەوە');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-trash-alt"></i> سڕینەوەی هەموو';
+        }).catch((err) => {
+            showToast('هەڵە لە سڕینەوە: ' + err.message, true);
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-trash-alt"></i> سڕینەوەی هەموو';
+        });
+    }
 
     loadUsers();
 </script>
