@@ -19,117 +19,49 @@
             --danger: #ef4444;
         }
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px;
-        }
+        body { background-color: var(--bg-dark); color: var(--text-main); margin: 0; padding: 20px; }
 
         header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 15px 22px;
-            background: var(--card-dark);
-            border-radius: 12px;
-            margin-bottom: 25px;
-            border: 1px solid #334155;
-            flex-wrap: wrap;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 15px; padding: 15px 22px; background: var(--card-dark);
+            border-radius: 12px; margin-bottom: 25px;
+            border: 1px solid #334155; flex-wrap: wrap;
         }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            min-width: 0;
-        }
+        .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
         .brand-logo {
-            width: 60px;
-            height: 60px;
-            border-radius: 12px;
-            object-fit: cover;
-            border: 2px solid var(--accent);
-            background: #0f172a;
-            flex-shrink: 0;
+            width: 60px; height: 60px; border-radius: 12px;
+            object-fit: cover; border: 2px solid var(--accent);
+            background: #0f172a; flex-shrink: 0;
         }
         .brand-text { min-width: 0; }
-        .brand-text h1 {
-            margin: 0;
-            color: var(--accent);
-            font-size: 20px;
-            line-height: 1.3;
-        }
-        .brand-text .subtitle {
-            margin: 3px 0 0;
-            color: var(--text-muted);
-            font-size: 12px;
-        }
-        .brand-text .creator {
-            margin: 2px 0 0;
-            color: var(--text-muted);
-            font-size: 11px;
-            font-style: italic;
-        }
+        .brand-text h1 { margin: 0; color: var(--accent); font-size: 20px; line-height: 1.3; }
+        .brand-text .subtitle { margin: 3px 0 0; color: var(--text-muted); font-size: 12px; }
+        .brand-text .creator { margin: 2px 0 0; color: var(--text-muted); font-size: 11px; font-style: italic; }
         .header-badge {
-            background: #1e3a8a55;
-            border: 1px solid var(--accent);
-            color: var(--text-main);
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+            background: #1e3a8a55; border: 1px solid var(--accent);
+            color: var(--text-main); padding: 8px 14px; border-radius: 20px;
+            font-size: 12px; font-weight: 600; display: flex;
+            align-items: center; gap: 6px;
         }
 
-        .layout {
-            display: flex;
-            gap: 20px;
-            max-width: 1100px;
-            margin: 0 auto;
-            flex-wrap: wrap;
-        }
-
-        .nav-icons {
-            flex: 0 0 260px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+        .layout { display: flex; gap: 20px; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; }
+        .nav-icons { flex: 0 0 260px; display: flex; flex-direction: column; gap: 10px; }
         .icon-btn {
-            background: var(--card-dark);
-            border: 2px solid #334155;
-            color: var(--text-main);
-            padding: 15px 18px;
-            border-radius: 12px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            transition: 0.3s;
-            text-align: right;
-            width: 100%;
+            background: var(--card-dark); border: 2px solid #334155;
+            color: var(--text-main); padding: 15px 18px; border-radius: 12px;
+            cursor: pointer; display: flex; align-items: center; gap: 12px;
+            transition: 0.3s; text-align: right; width: 100%;
         }
         .icon-btn i { font-size: 20px; color: var(--accent); width: 24px; }
         .icon-btn span { font-size: 15px; font-weight: 500; }
         .icon-btn:hover, .icon-btn.active {
-            border-color: var(--accent);
-            background: #1e3a8a33;
-            transform: translateX(-4px);
+            border-color: var(--accent); background: #1e3a8a33; transform: translateX(-4px);
         }
 
-        .content {
-            flex: 1 1 600px;
-            min-width: 0;
-        }
+        .content { flex: 1 1 600px; min-width: 0; }
         .section {
-            display: none;
-            background: var(--card-dark);
-            padding: 25px;
-            border-radius: 15px;
-            border: 1px solid #334155;
+            display: none; background: var(--card-dark); padding: 25px;
+            border-radius: 15px; border: 1px solid #334155;
         }
         .section.active { display: block; animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -138,27 +70,16 @@
         .form-group { margin-bottom: 15px; position: relative; }
         label { display: block; margin-bottom: 6px; color: var(--text-muted); }
         input, select, textarea {
-            width: 100%;
-            padding: 12px;
-            background: var(--input-dark);
-            border: 1px solid #475569;
-            border-radius: 8px;
-            color: white;
-            font-size: 15px;
+            width: 100%; padding: 12px; background: var(--input-dark);
+            border: 1px solid #475569; border-radius: 8px;
+            color: white; font-size: 15px;
         }
         input.invalid { border-color: var(--danger) !important; }
         input[type="file"] { padding: 8px; }
         button.submit-btn {
-            width: 100%;
-            padding: 13px;
-            background: var(--accent);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
+            width: 100%; padding: 13px; background: var(--accent);
+            color: white; border: none; border-radius: 8px;
+            font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s;
         }
         button.submit-btn:hover { background: var(--accent-hover); }
         button.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -185,15 +106,11 @@
         .suggestion-item .name { font-weight: 600; font-size: 14px; }
         .suggestion-item .uname { color: var(--text-muted); font-size: 12px; }
         .suggestion-item .role-tag {
-            font-size: 11px; padding: 2px 8px;
-            border-radius: 10px; font-weight: bold;
+            font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: bold;
         }
         .role-tag.student { background: var(--success); color: #000; }
         .role-tag.teacher { background: var(--warning); color: #000; }
-        .suggestions .empty {
-            padding: 12px; color: var(--text-muted);
-            font-size: 13px; text-align: center;
-        }
+        .suggestions .empty { padding: 12px; color: var(--text-muted); font-size: 13px; text-align: center; }
 
         .search-box { margin-bottom: 15px; }
         .user-list { display: flex; flex-direction: column; gap: 10px; }
@@ -211,16 +128,12 @@
             background: var(--danger); color: white; border: none;
             padding: 8px 14px; border-radius: 8px; cursor: pointer;
             font-size: 13px; font-weight: bold;
-            display: inline-flex; align-items: center;
-            gap: 6px; width: auto;
+            display: inline-flex; align-items: center; gap: 6px; width: auto;
         }
         .del-btn:hover { background: #dc2626; }
         .del-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        .empty-state {
-            text-align: center; color: var(--text-muted);
-            padding: 30px 10px;
-        }
+        .empty-state { text-align: center; color: var(--text-muted); padding: 30px 10px; }
 
         .img-preview {
             display: none; margin-top: 10px; max-width: 200px;
@@ -230,8 +143,7 @@
         .req-card {
             background: var(--input-dark); padding: 15px;
             border-radius: 10px; margin-bottom: 12px;
-            border-right: 4px solid var(--accent);
-            position: relative;
+            border-right: 4px solid var(--accent); position: relative;
         }
         .req-header {
             display: flex; justify-content: space-between;
@@ -240,18 +152,14 @@
         }
         .req-header .left-side { flex: 1; min-width: 0; }
         .req-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
-        .badge {
-            padding: 3px 10px; border-radius: 20px;
-            font-size: 12px; font-weight: bold;
-        }
+        .badge { padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
         .badge-teacher { background: var(--warning); color: #000; }
         .badge-student { background: var(--success); color: #000; }
         .req-del-btn {
             background: var(--danger); color: white; border: none;
             width: 32px; height: 32px; border-radius: 8px;
-            cursor: pointer; display: flex;
-            align-items: center; justify-content: center;
-            font-size: 13px; transition: 0.2s;
+            cursor: pointer; display: flex; align-items: center;
+            justify-content: center; font-size: 13px; transition: 0.2s;
         }
         .req-del-btn:hover { background: #dc2626; transform: scale(1.05); }
         .req-del-btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -261,15 +169,12 @@
             align-items: center; gap: 10px;
             margin-bottom: 15px; flex-wrap: wrap;
         }
-        .requests-count {
-            color: var(--text-muted); font-size: 13px;
-        }
+        .requests-count { color: var(--text-muted); font-size: 13px; }
         .clear-all-btn {
             background: var(--danger); color: white; border: none;
             padding: 8px 14px; border-radius: 8px; cursor: pointer;
             font-size: 13px; font-weight: bold;
-            display: inline-flex; align-items: center;
-            gap: 6px; width: auto;
+            display: inline-flex; align-items: center; gap: 6px; width: auto;
         }
         .clear-all-btn:hover { background: #dc2626; }
         .clear-all-btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -296,8 +201,7 @@
 <header>
     <div class="brand">
         <img src="https://raw.githubusercontent.com/farzadkhdr/mderpaymanga/main/IMG_3214.jpeg"
-             alt="لۆگۆی پەیمانگەی سۆرانی"
-             class="brand-logo"
+             alt="لۆگۆی پەیمانگەی سۆرانی" class="brand-logo"
              onerror="this.style.display='none'">
         <div class="brand-text">
             <h1>سیستەمی پەیمانگەی سۆرانی ناحکومی</h1>
@@ -386,7 +290,7 @@
             <button class="submit-btn" id="sendGradeBtn" onclick="sendGrade()">ناردنی نمرە</button>
         </div>
 
-        <!-- بەشی ٣: داواکارییەکان لەگەڵ سڕینەوە -->
+        <!-- بەشی ٣ -->
         <div id="requests" class="section">
             <h2><i class="fas fa-envelope-open-text"></i> داواکارییە نێردراوەکان</h2>
             <div class="requests-toolbar">
@@ -437,8 +341,14 @@
         document.getElementById(id).classList.add('active');
         btn.classList.add('active');
 
-        if (id === 'grades') loadUsers();
-        if (id === 'manageUsers') renderUserList(document.getElementById('manageSearch').value);
+        if (id === 'grades') {
+            if (!usersLoaded || allUsers.length === 0) {
+                loadUsers().then(() => searchUsers(document.getElementById('userSearch').value));
+            }
+        }
+        if (id === 'manageUsers') {
+            renderUserList(document.getElementById('manageSearch').value);
+        }
     }
 
     function showToast(msg, isError = false) {
@@ -463,7 +373,7 @@
         });
     });
 
-    // ١. تۆمارکردنی یوزەر
+    // ١. تۆمارکردنی یوزەر (بەبێ دووبارەبوونەوە)
     function createUser() {
         const role = document.getElementById('userRole').value;
         const fullName = document.getElementById('fullName').value.trim();
@@ -518,7 +428,7 @@
             showError('errPassword', '');
             btn.disabled = false;
             btn.innerText = 'تۆمارکردن و پێدانی هەژمار';
-            loadUsers();
+            // on('value') بە شێوەی realtime لیستەکە نوێ دەکاتەوە، پێویست بە loadUsers نییە
         }).catch((err) => {
             showToast("هەڵە: " + err.message, true);
             btn.disabled = false;
@@ -526,13 +436,18 @@
         });
     }
 
+    // بارکردنی یەکجارەکی لیست (تەنها کاتێک پێویستە)
     function loadUsers() {
+        if (usersLoaded && allUsers.length > 0) {
+            return Promise.resolve();
+        }
         return db.ref('users').once('value').then((snapshot) => {
-            allUsers = [];
+            const map = new Map();
             snapshot.forEach((child) => {
                 const u = child.val();
-                if (u && u.username) allUsers.push(u);
+                if (u && u.username) map.set(u.username, u);
             });
+            allUsers = Array.from(map.values());
             usersLoaded = true;
             renderUserList(document.getElementById('manageSearch').value);
         }).catch((err) => {
@@ -541,12 +456,14 @@
         });
     }
 
+    // realtime listener — تەنها یەک جار دەبەسترێت
     db.ref('users').on('value', (snapshot) => {
-        allUsers = [];
+        const map = new Map();
         snapshot.forEach((child) => {
             const u = child.val();
-            if (u && u.username) allUsers.push(u);
+            if (u && u.username) map.set(u.username, u);
         });
+        allUsers = Array.from(map.values());
         usersLoaded = true;
         renderUserList(document.getElementById('manageSearch').value);
     });
@@ -782,7 +699,7 @@
         });
     }
 
-    // ٣. خوێندنەوەی داواکارییەکان لەگەڵ دوگمەی سڕینەوە
+    // ٣. خوێندنەوەی داواکارییەکان
     db.ref('requests').on('value', (snapshot) => {
         const list = document.getElementById('requestsList');
         const countEl = document.getElementById('requestsCount');
@@ -806,7 +723,6 @@
         countEl.innerText = `کۆی داواکارییەکان: ${entries.length}`;
         clearAllBtn.style.display = 'inline-flex';
 
-        // ڕیزکردن بەپێی کات (نوێترین سەرەتا) ئەگەر timestamp هەبێت
         entries.reverse();
 
         entries.forEach(({ key, data: req }) => {
@@ -836,25 +752,22 @@
         });
     });
 
-    // سڕینەوەی یەک داواکاری
     function deleteRequest(key) {
         const req = currentRequests[key];
         if (!req) return;
 
         if (!confirm(`ئایا دڵنیایی لە سڕینەوەی داواکارییەکەی:\n\n${req.senderName} (@${req.senderUsername})\n\n"${(req.message || '').substring(0, 80)}..."`)) return;
 
-        const btns = document.querySelectorAll('.req-del-btn');
-        btns.forEach(b => b.disabled = true);
+        document.querySelectorAll('.req-del-btn').forEach(b => b.disabled = true);
 
         db.ref('requests/' + key).remove().then(() => {
             showToast('داواکارییەکە سڕایەوە');
         }).catch((err) => {
             showToast('هەڵە لە سڕینەوە: ' + err.message, true);
-            btns.forEach(b => b.disabled = false);
+            document.querySelectorAll('.req-del-btn').forEach(b => b.disabled = false);
         });
     }
 
-    // سڕینەوەی هەموو داواکارییەکان
     function clearAllRequests() {
         const count = Object.keys(currentRequests).length;
         if (count === 0) return;
