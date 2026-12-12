@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سیستەمی بەڕێوەبەر - Admin Panel</title>
+    <title>سیستەمی پەیمانگەی سۆرانی ناحکومی - Admin Panel</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
         :root {
@@ -25,15 +25,65 @@
             margin: 0;
             padding: 20px;
         }
+
+        /* هێدەر لەگەڵ لۆگۆ */
         header {
-            text-align: center;
-            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 22px;
             background: var(--card-dark);
             border-radius: 12px;
             margin-bottom: 25px;
             border: 1px solid #334155;
+            flex-wrap: wrap;
         }
-        header h1 { margin: 0; color: var(--accent); font-size: 24px; }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+        .brand-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            background: #0f172a;
+            flex-shrink: 0;
+        }
+        .brand-text { min-width: 0; }
+        .brand-text h1 {
+            margin: 0;
+            color: var(--accent);
+            font-size: 20px;
+            line-height: 1.3;
+        }
+        .brand-text .subtitle {
+            margin: 3px 0 0;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+        .brand-text .creator {
+            margin: 2px 0 0;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-style: italic;
+        }
+        .header-badge {
+            background: #1e3a8a55;
+            border: 1px solid var(--accent);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
 
         .layout {
             display: flex;
@@ -166,7 +216,6 @@
             text-align: center;
         }
 
-        /* لیستی بەکارهێنەران */
         .search-box { margin-bottom: 15px; }
         .user-list { display: flex; flex-direction: column; gap: 10px; }
         .user-card {
@@ -248,13 +297,31 @@
         @media (max-width: 700px) {
             .nav-icons { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; }
             .icon-btn { flex: 1 1 45%; }
+            .brand-text h1 { font-size: 16px; }
+            .brand-logo { width: 48px; height: 48px; }
+            .header-badge { display: none; }
         }
     </style>
 </head>
 <body>
 
+<!-- هێدەر لەگەڵ لۆگۆ و ناوی سیستەم -->
 <header>
-    <h1><i class="fas fa-user-shield"></i> پانێڵی بەڕێوەبەری گشتی (Admin)</h1>
+    <div class="brand">
+        <img src="https://raw.githubusercontent.com/farzadkhdr/mderpaymanga/main/IMG_3214.jpeg"
+             alt="لۆگۆی پەیمانگەی سۆرانی"
+             class="brand-logo"
+             onerror="this.style.display='none'">
+        <div class="brand-text">
+            <h1>سیستەمی پەیمانگەی سۆرانی ناحکومی</h1>
+            <p class="subtitle">پانێڵی بەڕێوەبەری گشتی (Admin Panel)</p>
+            <p class="creator">دروست کراوە لە لایەن فەرزاد</p>
+        </div>
+    </div>
+    <div class="header-badge">
+        <i class="fas fa-user-shield"></i>
+        <span>بەڕێوەبەر</span>
+    </div>
 </header>
 
 <div class="layout">
@@ -278,7 +345,7 @@
     </div>
 
     <div class="content">
-        <!-- بەشی ١: پێدانی یوزەر و پاسۆرد -->
+        <!-- بەشی ١ -->
         <div id="credentials" class="section active">
             <h2><i class="fas fa-user-plus"></i> دروستکردنی هەژمار بۆ مامۆستا یان قوتابی</h2>
             <div class="form-group">
@@ -307,17 +374,15 @@
             <button class="submit-btn" id="createUserBtn" onclick="createUser()">تۆمارکردن و پێدانی هەژمار</button>
         </div>
 
-        <!-- بەشی ٢: ناردنی نمرە -->
+        <!-- بەشی ٢ -->
         <div id="grades" class="section">
             <h2><i class="fas fa-file-signature"></i> ناردنی نمرە بۆ قوتابی</h2>
-
             <div class="form-group">
-                <label>گەڕان بەدوای یوزەرنەیم (قوتابی یان مامۆستا):</label>
+                <label>گەڕان بەدوای یوزەرنەیم:</label>
                 <input type="text" id="userSearch" placeholder="یوزەرنەیم بنووسە..." autocomplete="off"
                        oninput="searchUsers(this.value)" onfocus="onSearchFocus()">
                 <div id="suggestions" class="suggestions"></div>
             </div>
-
             <div class="form-group">
                 <label>ناوی وانە:</label>
                 <input type="text" id="subjectName" placeholder="نموونە: بیرکاری، فیزیا، ئینگلیزی...">
@@ -327,14 +392,14 @@
                 <input type="number" id="gradeValue" placeholder="نموونە: 95">
             </div>
             <div class="form-group">
-                <label>وێنەی کارت (ئەپلۆدکردنی وێنە):</label>
+                <label>وێنەی کارت:</label>
                 <input type="file" id="gradeImage" accept="image/*" onchange="previewImage(event)">
                 <img id="imgPreview" class="img-preview" alt="پێشبینینی وێنە">
             </div>
             <button class="submit-btn" id="sendGradeBtn" onclick="sendGrade()">ناردنی نمرە</button>
         </div>
 
-        <!-- بەشی ٣: وەرگرتنی داواکارییەکان -->
+        <!-- بەشی ٣ -->
         <div id="requests" class="section">
             <h2><i class="fas fa-envelope-open-text"></i> داواکارییە نێردراوەکان</h2>
             <div id="requestsList">
@@ -342,7 +407,7 @@
             </div>
         </div>
 
-        <!-- بەشی ٤: بەڕێوەبردنی بەکارهێنەران -->
+        <!-- بەشی ٤ -->
         <div id="manageUsers" class="section">
             <h2><i class="fas fa-users"></i> لیستی بەکارهێنەران</h2>
             <div class="search-box">
@@ -378,12 +443,8 @@
         document.getElementById(id).classList.add('active');
         btn.classList.add('active');
 
-        if (id === 'grades') {
-            loadUsers();
-        }
-        if (id === 'manageUsers') {
-            renderUserList(document.getElementById('manageSearch').value);
-        }
+        if (id === 'grades') loadUsers();
+        if (id === 'manageUsers') renderUserList(document.getElementById('manageSearch').value);
     }
 
     function showToast(msg, isError = false) {
@@ -397,12 +458,8 @@
     function showError(id, msg) {
         const el = document.getElementById(id);
         if (!el) return;
-        if (msg) {
-            el.innerText = msg;
-            el.classList.add('show');
-        } else {
-            el.classList.remove('show');
-        }
+        if (msg) { el.innerText = msg; el.classList.add('show'); }
+        else el.classList.remove('show');
     }
 
     ['fullName', 'username', 'password'].forEach((id) => {
@@ -412,7 +469,6 @@
         });
     });
 
-    // ١. تۆمارکردنی یوزەر
     function createUser() {
         const role = document.getElementById('userRole').value;
         const fullName = document.getElementById('fullName').value.trim();
@@ -446,17 +502,14 @@
 
         db.ref('users/' + username).once('value').then((snap) => {
             if (snap.exists()) {
-                showError('errUsername', 'ئەم یوزەرنەیمە پێشتر تۆمارکراوە! یوزەرنەیمێکی تر هەڵبژێرە.');
+                showError('errUsername', 'ئەم یوزەرنەیمە پێشتر تۆمارکراوە!');
                 document.getElementById('username').classList.add('invalid');
                 btn.disabled = false;
                 btn.innerText = 'تۆمارکردن و پێدانی هەژمار';
                 return;
             }
             return db.ref('users/' + username).set({
-                role: role,
-                fullName: fullName,
-                username: username,
-                password: password,
+                role, fullName, username, password,
                 createdAt: new Date().toISOString()
             });
         }).then((res) => {
@@ -478,7 +531,6 @@
         });
     }
 
-    // بارکردنی لیستی یوزەرەکان
     function loadUsers() {
         return db.ref('users').once('value').then((snapshot) => {
             allUsers = [];
@@ -494,7 +546,6 @@
         });
     }
 
-    // لیستی بەکارهێنەران بە شێوەی realtime
     db.ref('users').on('value', (snapshot) => {
         allUsers = [];
         snapshot.forEach((child) => {
@@ -505,7 +556,6 @@
         renderUserList(document.getElementById('manageSearch').value);
     });
 
-    // پیشاندانی لیستی بەکارهێنەران
     function renderUserList(query) {
         const container = document.getElementById('userListContainer');
         const q = (query || '').trim().toLowerCase();
@@ -548,7 +598,6 @@
         }).join('');
     }
 
-    // سڕینەوەی بەکارهێنەر
     function deleteUser(username) {
         const user = allUsers.find(u => u.username === username);
         if (!user) return;
@@ -557,10 +606,8 @@
         const confirmMsg = `ئایا دڵنیایی لە سڕینەوەی ئەم بەکارهێنەرە؟\n\nناو: ${user.fullName}\nیوزەرنەیم: @${user.username}\nجۆر: ${roleText}\n\nهەموو نمرە و غیاباتەکانی ئەم بەکارهێنەرەش پاک دەکرێنەوە.`;
         if (!confirm(confirmMsg)) return;
 
-        const btns = document.querySelectorAll('.del-btn');
-        btns.forEach(b => b.disabled = true);
+        document.querySelectorAll('.del-btn').forEach(b => b.disabled = true);
 
-        // سڕینەوەی هەژمار + داتای پەیوەندیدار
         const updates = {};
         updates['users/' + username] = null;
         updates['grades/' + username] = null;
@@ -574,11 +621,10 @@
             }
         }).catch((err) => {
             showToast('هەڵە لە سڕینەوە: ' + err.message, true);
-            btns.forEach(b => b.disabled = false);
+            document.querySelectorAll('.del-btn').forEach(b => b.disabled = false);
         });
     }
 
-    // گەڕان بۆ ناردنی نمرە
     function onSearchFocus() {
         if (!usersLoaded || allUsers.length === 0) {
             loadUsers().then(() => searchUsers(document.getElementById('userSearch').value));
@@ -609,7 +655,7 @@
         ).slice(0, 8);
 
         if (matches.length === 0) {
-            box.innerHTML = '<div class="empty">هیچ بەکارهێنەرێک نەدۆزرایەوە — تکایە یوزەرنەیمەکە بە تەواوی بنووسە</div>';
+            box.innerHTML = '<div class="empty">هیچ بەکارهێنەرێک نەدۆزرایەوە</div>';
             box.classList.add('show');
             return;
         }
@@ -664,7 +710,6 @@
         }
     }
 
-    // ٢. ناردنی نمرە
     function sendGrade() {
         const subject = document.getElementById('subjectName').value.trim();
         const score = document.getElementById('gradeValue').value.trim();
@@ -682,7 +727,7 @@
 
         db.ref('users/' + selectedUsername).once('value').then((snap) => {
             if (!snap.exists()) {
-                showToast('ئەم یوزەرنەیمە لە سیستەم نەماوە! تکایە دووبارە هەڵبژێرە.', true);
+                showToast('ئەم یوزەرنەیمە لە سیستەم نەماوە!', true);
                 selectedUsername = '';
                 document.getElementById('userSearch').value = '';
                 sendBtn.disabled = false;
@@ -698,11 +743,7 @@
             }
 
             const finish = (imageData) => {
-                const payload = {
-                    subject: subject,
-                    score: score,
-                    date: new Date().toLocaleDateString('ku-IQ')
-                };
+                const payload = { subject, score, date: new Date().toLocaleDateString('ku-IQ') };
                 if (imageData) payload.image = imageData;
 
                 db.ref('grades/' + selectedUsername).push(payload).then(() => {
@@ -746,7 +787,6 @@
         });
     }
 
-    // ٣. خوێندنەوەی داواکارییەکان
     db.ref('requests').on('value', (snapshot) => {
         const list = document.getElementById('requestsList');
         list.innerHTML = '';
